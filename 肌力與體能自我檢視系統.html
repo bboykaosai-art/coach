@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>肌力與體能自我檢視系統</title>
+<meta name="claude:search" content="繁體中文的肌力與體能教練工具。學員填寫睡眠、壓力、飲食、運動四大構面的自我檢視，取得依成人建議的分級回饋，並依目標與時間產生符合 SMART 原則、分階段漸進的訓練與生活計畫。類似健身評估問卷與個人化課表產生器。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--c:#fff;--t:#1c2330;--m:#5d6877;--b:#dde2ea;--p:#2563eb;--g:#16a34a;--y:#d97706;--r:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--c:#18202b;--t:#e8edf4;--m:#9aa6b6;--b:#2a3544;--p:#6ea0ff;--g:#4ade80;--y:#fbbf24;--r:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--c:#18202b;--t:#e8edf4;--m:#9aa6b6;--b:#2a3544;--p:#6ea0ff;--g:#4ade80;--y:#fbbf24;--r:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:12px 0 4px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin:14px 0}
+.m{color:var(--m);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--m);gap:3px}
+input,select{font:inherit;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);min-width:0}
+.q{margin:12px 0}.q b{font-weight:600}
+.o{display:block;padding:8px 10px;margin:5px 0;border:1px solid var(--b);border-radius:8px;cursor:pointer}
+.o:has(input:checked){border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,transparent)}
+.o input{margin-right:8px}
+button{font:inherit;font-weight:600;padding:13px;width:100%;border:0;border-radius:10px;background:var(--p);color:#fff;cursor:pointer;margin-top:8px}
+button.s{background:var(--bg);color:var(--t);border:1px solid var(--b)}
+.bar{height:10px;background:var(--b);border-radius:6px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%}
+.good{color:var(--g)}.mid{color:var(--y)}.low{color:var(--r)}
+.bg-good{background:var(--g)}.bg-mid{background:var(--y)}.bg-low{background:var(--r)}
+.warn{border-left:4px solid var(--r);padding:8px 12px;margin:8px 0;background:color-mix(in srgb,var(--r) 8%,transparent);border-radius:6px}
+.tip{border-left:4px solid var(--y);padding:6px 12px;margin:6px 0;background:color-mix(in srgb,var(--y) 8%,transparent);border-radius:6px;font-size:14px}
+.ph{border-left:5px solid var(--p)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border-bottom:1px solid var(--b);padding:5px 6px;text-align:left;vertical-align:top}
+.sc{overflow-x:auto}ul{padding-left:20px;margin:4px 0}
+.tag{display:inline-block;background:var(--p);color:#fff;border-radius:6px;padding:0 8px;font-size:12px;margin-right:6px}
+.hide{display:none}
+</style></head><body><main>
+<h1>💪 肌力與體能自我檢視系統</h1>
+<p class="m">四大構面（睡眠、壓力、飲食、運動）檢視 → 成人建議回饋 → SMART 目標 → 分階段漸進計畫。約 5 分鐘完成。</p>
+
+<div class="card"><h2>1. 基本資料與目標</h2>
+<div class="grid">
+<label class="f">年齡（18–75）<input id="age" type="number" inputmode="numeric"></label>
+<label class="f">生理性別<select id="sex"><option value="m">男</option><option value="f">女</option></select></label>
+<label class="f">身高（cm）<input id="h" type="number" inputmode="decimal"></label>
+<label class="f">體重（kg）<input id="w" type="number" inputmode="decimal"></label>
+<label class="f">訓練經驗<select id="exp"><option value="novice">新手（&lt;6 個月）</option><option value="mid">有基礎（6 個月–2 年）</option><option value="adv">進階（&gt;2 年）</option></select></label>
+<label class="f">器材<select id="eq"><option value="gym">健身房</option><option value="db">居家＋啞鈴/彈力帶</option><option value="bw">徒手</option></select></label>
+<label class="f">每週可訓練天數<select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label class="f">每次可用時間<select id="mins"><option>30</option><option>45</option><option selected>60</option><option>75</option><option>90</option></select></label>
+<label class="f">主要目標<select id="goal"><option value="fat">減脂</option><option value="muscle">增肌</option><option value="strength">提升肌力</option><option value="health">健康體能／維持</option></select></label>
+<label class="f">期限（週）<select id="weeks"><option>4</option><option>6</option><option>8</option><option selected>12</option><option>16</option><option>24</option></select></label>
+</div>
+<label class="f" style="margin-top:10px">期望目標量（選填，減脂/增肌填公斤數）<input id="tg" type="number" inputmode="decimal" placeholder="例如 4"></label>
+<h3>安全篩檢（有任一項請勾選）</h3>
+<label class="o"><input type="checkbox" class="par">胸痛、頭暈昏厥，或醫師說過心臟/血壓問題</label>
+<label class="o"><input type="checkbox" class="par">懷孕或產後 12 週內</label>
+<label class="o"><input type="checkbox" class="par">目前有明顯關節/骨骼傷痛或剛手術</label>
+<label class="o"><input type="checkbox" class="par">糖尿病、腎臟病或其他慢性病（需調整飲食/運動）</label>
+</div>
+<div id="qs"></div>
+<div id="err" class="warn hide"></div>
+<button onclick="go()">產生我的評估與計畫</button>
+<div id="out"></div>
+<p class="m">本工具為一般成人教育性建議，不能取代醫療診斷。有不適請停止並就醫。</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const D={
+sleep:{n:'睡眠',i:'🌙',items:[
+{q:'近一個月平均每晚睡多久？',o:[['少於 5 小時',0],['5–6 小時',1],['6–7 小時',2],['7–9 小時',3],['超過 9 小時',2]],t:'成人建議每晚 7–9 小時。本週先把就寢時間提早 30 分鐘，之後每週再提早 15–30 分鐘直到達標。'},
+{q:'躺上床後通常多久睡著？',o:[['超過 60 分鐘',0],['30–60 分鐘',1],['15–30 分鐘',2],['15 分鐘內',3]],t:'睡前 1 小時調暗燈光、放下螢幕，做 4–6 次腹式呼吸或溫水澡；咖啡因最晚在就寢前 8 小時停用。'},
+{q:'夜間醒來或過早醒來的頻率？',o:[['幾乎每晚',0],['每週 3–4 晚',1],['每週 1–2 晚',2],['很少',3]],t:'臥室保持涼爽、黑暗、安靜；睡前 3 小時避免大量飲酒與大餐。若長期（>3 個月）如此，請諮詢醫師。'},
+{q:'白天的精神狀態？',o:[['常嗜睡、需靠咖啡硬撐',0],['午後明顯疲倦',1],['偶爾疲倦',2],['精神穩定',3]],t:'起床後 30 分鐘內曬自然光 5–10 分鐘，有助穩定生理時鐘；午睡限 20 分鐘且在下午 3 點前。'},
+{q:'平日與假日就寢/起床時間差距？',o:[['超過 2 小時',0],['1–2 小時',1],['30–60 分鐘',2],['30 分鐘內',3]],t:'起床時間固定（含假日）誤差 ≤30 分鐘，比「補眠」更能改善睡眠品質。'}]},
+stress:{n:'壓力',i:'🧠',items:[
+{q:'過去一個月，感到壓力大或緊繃的頻率？',o:[['幾乎每天',0],['經常',1],['有時',2],['很少',3]],t:'每天安排 2 次 3–5 分鐘慢呼吸（吸 4 秒、吐 6 秒），可降低交感神經亢奮。'},
+{q:'覺得無法掌控重要事情的頻率？',o:[['幾乎每天',0],['經常',1],['有時',2],['很少',3]],t:'每晚寫下「明天最重要的 3 件事」，把待辦從腦中移到紙上，降低反芻思考。'},
+{q:'每天有多少純放鬆/興趣時間（非工作、非滑手機）？',o:[['幾乎沒有',0],['少於 15 分鐘',1],['15–30 分鐘',2],['30 分鐘以上',3]],t:'把 10–15 分鐘的戶外散步或興趣活動當作「不可取消的約會」排進行事曆。'},
+{q:'有可以傾訴、支持你的人嗎？',o:[['沒有',0],['很少',1],['有一兩位',2],['有穩固支持',3]],t:'每週主動與一位信任的人通話或見面一次；團體課或訓練夥伴也是有效的社會支持。'},
+{q:'壓力造成的身體症狀（頭痛、肌肉僵硬、心悸、腸胃不適）？',o:[['常常',0],['每週數次',1],['偶爾',2],['幾乎沒有',3]],t:'訓練前加入 5 分鐘活動度與呼吸；症狀持續請就醫排除生理原因。'}]},
+diet:{n:'飲食',i:'🥗',items:[
+{q:'每餐是否有足夠蛋白質（掌心大的肉、魚、蛋、豆製品、乳品）？',o:[['很少',0],['約一餐有',1],['約兩餐有',2],['每餐都有',3]],t:'目標是每餐 20–40 g 蛋白質，分 3–4 餐攝取，比集中在一餐更利於肌肉修復。'},
+{q:'每天蔬菜＋水果份數？',o:[['少於 2 份',0],['2–3 份',1],['4 份',2],['5 份以上',3]],t:'每餐至少半個拳頭到一個拳頭的蔬菜，先從「每餐多加一樣蔬菜」開始，目標每日 5 份以上。'},
+{q:'每天喝水（不含含糖飲料）？',o:[['少於 1 公升',0],['1–1.5 公升',1],['1.5–2 公升',2],['2 公升以上',3]],t:'以體重（kg）×30–35 ml 為目標；起床、每餐、訓練前後各喝一杯，尿液淡黃色即可。'},
+{q:'含糖飲料、甜點、油炸與加工食品頻率？',o:[['每天多次',0],['每天一次',1],['每週數次',2],['很少',3]],t:'先把含糖飲料換成無糖茶/氣泡水，再把其他加工食品降到每週 ≤3 次（80/20 原則）。'},
+{q:'三餐是否規律、自己能掌控內容（外食比例）？',o:[['常跳餐、幾乎外食',0],['不規律',1],['大致規律',2],['規律且多自備',3]],t:'每週固定一天備餐；外食時選「一份蛋白質＋一份蔬菜＋適量主食」的組合。'},
+{q:'每週飲酒量？',o:[['超過 14 杯',0],['8–14 杯',1],['1–7 杯',2],['不喝',3]],t:'成人建議男性每日 ≤2 杯、女性 ≤1 杯，且每週設定無酒日；酒精會降低睡眠品質與肌肉合成。'}]},
+ex:{n:'運動',i:'🏃',items:[
+{q:'每週中等強度有氧總時間（快走、騎車、游泳）？',o:[['0 分鐘',0,0],['1–59 分鐘',1,30],['60–149 分鐘',2,100],['150 分鐘以上',3,180]],t:'成人建議每週 150–300 分鐘中等強度有氧。每週增加 10–15%，用「可以說話但不能唱歌」判斷強度。'},
+{q:'每週肌力訓練天數？',o:[['0 天',0],['1 天',1],['2 天',2],['3 天以上',3]],t:'成人建議每週至少 2 天、涵蓋全身主要肌群的肌力訓練。'},
+{q:'平均每日步數？',o:[['少於 4,000',0],['4,000–6,999',1],['7,000–9,999',2],['10,000 以上',3]],t:'每 2 週將日均步數增加約 1,000 步，目標 7,000–10,000 步。'},
+{q:'每日久坐時數？',o:[['超過 10 小時',0],['8–10 小時',1],['5–8 小時',2],['少於 5 小時',3]],t:'每坐 30–60 分鐘起身活動 2–3 分鐘，打斷久坐。'},
+{q:'身體疼痛與恢復狀況？',o:[['持續疼痛影響日常',0],['常痠痛、恢復慢',1],['輕微痠痛，1–2 天恢復',2],['沒有疼痛、恢復良好',3]],t:'疼痛期間改為無痛範圍的動作，並安排每週至少 1–2 天完整休息；疼痛 >2 週或加劇請就醫/物理治療。'}]}};
+const GN={fat:'減脂',muscle:'增肌',strength:'提升肌力',health:'健康體能'};
+const FB={
+sleep:{good:'符合成人 7–9 小時建議，睡眠是你的優勢，維持規律即可。',mid:'部分睡眠指標未達標。睡不足會降低力量表現、恢復與自制力，並增加食慾，建議與訓練同步改善。',low:'睡眠是目前最大的限制因子，優先級高於增加訓練量。長期失眠、打鼾伴隨白天嗜睡，請就醫評估。'},
+stress:{good:'壓力管理良好，有足夠的恢復資源承受訓練負荷。',mid:'壓力偏高會讓同樣的訓練感覺更累。訓練強度採保守漸進，並加入每日減壓習慣。',low:'壓力負荷偏高，訓練也是一種壓力源。本計畫已降低容量與強度；若持續情緒低落、焦慮，請尋求心理專業協助。'},
+diet:{good:'飲食品質良好，專注在熱量與蛋白質的精準微調。',mid:'飲食基礎尚可但有缺口，先修正最低分的 1–2 項，比一次大改更能持久。',low:'飲食是最大改善空間。先建立「蛋白質、蔬菜、水」三個基本習慣，再談熱量精算。'},
+ex:{good:'已有良好活動量，重點轉為結構化的漸進超負荷。',mid:'有活動基礎但未達成人建議量，將用漸進方式補足。',low:'目前活動量偏低，從低門檻開始，優先建立持續性，避免一開始就過量受傷。'}};
+const lv=p=>p>=80?['good','良好']:p>=55?['mid','可改善']:['low','優先處理'];
+const EQ={gym:{sq:'腿推／高腳杯深蹲',hi:'羅馬尼亞硬舉',pu:'臥推（槓鈴/啞鈴）',pl:'坐姿划船',ov:'啞鈴肩推',vp:'滑輪下拉',lu:'分腿蹲',co:'棒式／死蟲'},
+db:{sq:'高腳杯深蹲',hi:'啞鈴羅馬尼亞硬舉',pu:'啞鈴地板臥推／伏地挺身',pl:'單臂啞鈴划船',ov:'啞鈴肩推',vp:'彈力帶下拉（或引體向上）',lu:'啞鈴分腿蹲',co:'棒式／死蟲'},
+bw:{sq:'徒手深蹲（可暫停）',hi:'單腳臀橋',pu:'伏地挺身（可上斜）',pl:'彈力帶划船／桌下反向划船',ov:'派克伏地挺身',vp:'彈力帶下拉',lu:'反向弓步',co:'棒式／死蟲'}};
+const SET={A:['sq','pu','pl','hi','co'],B:['hi','ov','vp','lu','co'],C:['lu','pu','pl','sq','co'],U:['pu','pl','ov','vp','co'],L:['sq','hi','lu','co']};
+const SN={A:'全身 A',B:'全身 B',C:'全身 C',U:'上肢',L:'下肢'};
+const PT={muscle:[[2,'10–15',6],[3,'8–12',7],[3,'6–10',8],[2,'8–12',6]],fat:[[2,'10–15',6],[3,'8–12',7],[3,'6–10',8],[2,'8–12',6]],strength:[[2,'8–10',6],[3,'5–8',7],[4,'3–6',8],[2,'5',6]],health:[[2,'10–15',6],[2,'10–12',6],[3,'8–12',7],[2,'10–12',6]]};
+const r5=x=>Math.round(x/5)*5;
+function build(){let h='';for(const k in D){h+=`<div class="card"><h2>${D[k].i} ${D[k].n}檢視</h2>`;D[k].items.forEach((it,i)=>{h+=`<div class="q"><b>${i+1}. ${it.q}</b>`;it.o.forEach(o=>h+=`<label class="o"><input type="radio" name="${k}${i}" value="${o[1]}" data-x="${o[2]??''}">${o[0]}</label>`);h+='</div>'});h+='</div>'}$('#qs').innerHTML=h}
+build();
+function err(m){const e=$('#err');e.textContent=m;e.classList.remove('hide');e.scrollIntoView({block:'center'});}
+function go(){
+const g=id=>$('#'+id).value,n=id=>parseFloat(g(id));
+const P={age:n('age'),sex:g('sex'),h:n('h'),w:n('w'),exp:g('exp'),eq:g('eq'),days:+g('days'),mins:+g('mins'),goal:g('goal'),W:+g('weeks'),tg:n('tg')};
+if(!(P.age>=18&&P.age<=75&&P.h>=120&&P.h<=230&&P.w>=30&&P.w<=250))return err('請正確填寫年齡（18–75）、身高與體重。');
+const sc={},ans=[];let cardio=0,miss=0;
+for(const k in D){let s=0;D[k].items.forEach((it,i)=>{const r=document.querySelector(`input[name=${k}${i}]:checked`);if(!r){miss++;return}const v=+r.value;s+=v;ans.push({k,v,t:it.t});if(k==='ex'&&i===0)cardio=+r.dataset.x});sc[k]=Math.round(s/(3*D[k].items.length)*100)}
+if(miss)return err(`還有 ${miss} 題尚未作答。`);
+$('#err').classList.add('hide');
+const flags=[],bmi=P.w/Math.pow(P.h/100,2);
+if([...document.querySelectorAll('.par')].some(c=>c.checked))flags.push('你勾選了安全篩檢項目：開始訓練前請先諮詢醫師或合格專業人員。在獲得許可前，僅建議低強度步行與日常活動，以下計畫為參考。');
+if(P.goal==='fat'&&bmi<18.5){P.goal='muscle';flags.push(`BMI ${bmi.toFixed(1)} 偏低，不建議減脂，已將目標改為增肌（健康增重）。`)}
+if(sc.stress<35)flags.push('壓力分數偏低，建議同時尋求心理諮商或醫療資源協助，運動是輔助而非唯一解方。');
+if(sc.sleep<35)flags.push('睡眠分數很低：本計畫將睡眠改善列為第一優先，並降低訓練量。');
+const painLow=ans.find(a=>a.k==='ex'&&a.t.startsWith('疼痛'));
+if(document.querySelector('input[name=ex4]:checked').value==='0')flags.push('你有持續疼痛：請先由醫師或物理治療師評估，訓練只做無痛範圍動作。');
+const rec=(sc.sleep+sc.stress)/2,cons=rec<55;
+let out=`<div class="card"><h2>2. 四大構面評估</h2>`;
+for(const k in D){const [c,l]=lv(sc[k]);out+=`<div style="margin:12px 0"><b>${D[k].i} ${D[k].n}　<span class="${c}">${sc[k]} 分・${l}</span></b><div class="bar"><i class="bg-${c}" style="width:${sc[k]}%"></i></div><div class="m">${FB[k][c]}</div></div>`}
+out+=`<p class="m">BMI ${bmi.toFixed(1)}。恢復力（睡眠＋壓力）${Math.round(rec)} 分${cons?'：進入「保守模式」，訓練容量與強度下修一級。':'：恢復力足以支持標準計畫。'}</p>`;
+flags.forEach(f=>out+=`<div class="warn">${f}</div>`);out+='</div>';
+const need=ans.filter(a=>a.v<3).sort((a,b)=>a.v-b.v);
+out+=`<div class="card"><h2>3. 優先改善清單</h2>`+(need.length?`<p class="m">依分數由低到高，每次只改一件事，成功率最高。</p>`+need.slice(0,6).map(a=>`<div class="tip">${a.t}</div>`).join(''):'<p>所有項目表現優異，維持即可。</p>')+'</div>';
+// SMART
+const W=P.W,ds=(()=>{const d=new Date(Date.now()+W*7*864e5);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`})();
+const low=Object.keys(sc).sort((a,b)=>sc[a]-sc[b])[0];
+const rt={novice:[.35,2],mid:[.2,1],adv:[.1,.5]}[P.exp];
+let S,M,A,warn='',tgt=0;
+if(P.goal==='fat'){tgt=+(P.w*.005*W).toFixed(1);if(P.tg>0){const r=P.tg/W/P.w*100;if(r>1){warn=`你期望的 ${P.tg} kg 相當每週 ${r.toFixed(2)}% 體重，超過安全上限 1%，已調整為建議值。`}else tgt=P.tg}
+S=`在 ${W} 週內減去 ${tgt} kg 體脂（以體重為追蹤指標），每週 ${P.days} 天、每次 ${P.mins} 分鐘訓練`;M=`晨起排尿後體重每週取 3 天平均；腰圍每 2 週量一次；訓練完成率 ≥85%`;A=`每週減 ${(tgt/W).toFixed(2)} kg（約 ${(tgt/W/P.w*100).toFixed(2)}% 體重），落在 0.5–1% 的建議範圍`}
+else if(P.goal==='muscle'){tgt=+(P.w*rt[0]/100*W).toFixed(1);if(P.tg>0){const r=P.tg/W/P.w*100;if(r>.5)warn=`你期望的增重速度約每週 ${r.toFixed(2)}% 體重，超出可合成肌肉的範圍，多餘部分會變成脂肪，已調整為建議值。`;else tgt=P.tg}
+S=`在 ${W} 週內增加約 ${tgt} kg 體重（以瘦體組織為主），每週 ${P.days} 天訓練`;M=`體重每週均值、腰圍（增幅不超過體重增幅的一半）、主要動作重量/次數`;A=`依訓練經驗，每週增加約 ${(tgt/W).toFixed(2)} kg，屬自然增肌合理速度`}
+else if(P.goal==='strength'){const pc=Math.min(20,rt[1]*W);S=`在 ${W} 週內，使深蹲、硬舉、臥推等主要動作的 5RM（或 5 下可用重量）提升約 ${pc.toFixed(0)}%`;M=`每 4 週測試一次 5RM/RPE 8 的重量；訓練完成率 ≥85%`;A=`${P.exp==='novice'?'新手':P.exp==='mid'?'有基礎者':'進階者'}每週進步約 ${rt[1]}%，累積 ${W} 週屬合理範圍`}
+else{S=`在 ${W} 週內達成「每週 ≥150 分鐘有氧＋2–3 天肌力訓練」並維持睡眠 ≥7 小時`;M=`每週有氧分鐘數、肌力天數、日均步數、睡眠 ≥7 小時的天數（目標每週 ≥5 天）`;A=`從目前每週約 ${cardio} 分鐘有氧逐步增加，每週成長 ≤10–15%`}
+const R=`你的最低分構面是「${D[low].n}」（${sc[low]} 分）；改善它會直接提升訓練成果與${P.goal==='fat'?'體重管理':'恢復能力'}`;
+out+=`<div class="card"><h2>4. 你的 SMART 目標：${GN[P.goal]}</h2>${warn?`<div class="warn">${warn}</div>`:''}
+<p><span class="tag">S 具體</span>${S}</p><p><span class="tag">M 可衡量</span>${M}</p><p><span class="tag">A 可達成</span>${A}</p><p><span class="tag">R 相關</span>${R}</p><p><span class="tag">T 時限</span>${W} 週，期限 ${ds}；每 2 週檢核一次並依下方規則調整</p></div>`;
+// nutrition
+const bmr=10*P.w+6.25*P.h-5*P.age+(P.sex==='m'?5:-161),tdee=bmr*(1.3+.05*P.days);
+let kc=tdee,note='維持熱量';
+if(P.goal==='fat'){const d=Math.min(600,Math.max(250,1100*tgt/W));kc=Math.max(P.sex==='m'?1500:1200,tdee-d);note=`熱量赤字約 ${Math.round(tdee-kc)} kcal`}
+else if(P.goal==='muscle'){kc=tdee+250;note='熱量盈餘約 250 kcal'}
+const pg=P.goal==='fat'?1.8:P.goal==='health'?1.2:1.6,pro=Math.round(P.w*pg),fat=Math.round(P.w*.8),carb=Math.max(0,Math.round((kc-pro*4-fat*9)/4));
+const NU=`<table><tr><td>熱量</td><td>約 ${r5(kc)} kcal／日（${note}；估計維持量 ${r5(tdee)}）</td></tr><tr><td>蛋白質</td><td>${pro} g（${pg} g/kg），每餐約 ${Math.round(pro/4)} g</td></tr><tr><td>脂肪／碳水</td><td>約 ${fat} g／${carb} g</td></tr><tr><td>水／纖維</td><td>${(P.w*.033).toFixed(1)} L／${P.sex==='m'?38:25} g</td></tr></table>`;
+// phases
+let n1,n2,n3,n4=1;
+if(W<8){n1=Math.ceil(W*.4);n3=0;n2=W-n1-1}else{n1=Math.round(W*.25);n3=Math.round(W*.25);n2=W-1-n1-n3}
+const sp=[['第 1 階段：適應與習慣建立',n1,0],['第 2 階段：基礎累積',n2,1]];if(n3)sp.push(['第 3 階段：強化',n3,2]);sp.push(['最終階段：檢測與減量',n4,3]);
+const T=P.goal==='fat'?200:P.goal==='health'?150:120,S0=cardio>T?T:Math.max(cardio,60);
+const cmin=[S0+(T-S0)*.3,S0+(T-S0)*.65,T,T*.7].map(r5);
+const sd=Math.min(P.days,P.exp==='novice'?3:P.exp==='mid'?4:5),cd=P.days-sd;
+const seq=sd<=2?['A','B']:sd===3?['A','B','C']:sd===4?['U','L','U','L']:['U','L','U','L','C'];
+const uniq=[...new Set(seq)];
+let tips=need.map(a=>a.t),ti=0,wk=1;
+out+=`<div class="card"><h2>5. 分階段漸進計畫（共 ${W} 週）</h2><p class="m">每週 ${P.days} 天：${sd} 天肌力${cd?`＋${cd} 天有氧/主動恢復`:'（有氧接在肌力後 10–20 分鐘）'}，其餘天休息。${cons?'保守模式已啟用。':''}</p>`;
+sp.forEach(([nm,len,pi],idx)=>{
+let [sets,reps,rpe]=PT[P.goal][pi];
+if(pi===1||pi===2){if(P.exp==='adv')sets=Math.min(5,sets+1);if(cons){sets=Math.max(2,sets-1);rpe-=1}}
+if(P.exp==='novice')rpe=Math.min(rpe,7);
+const nm2=Math.max(3,Math.min(5,Math.floor((P.mins-10-(cd?0:15))/(sets*2.8))));
+const sess=uniq.map((u,i)=>{const mv=SET[u].slice(0,Math.max(3,Math.min(SET[u].length,nm2)));if(!mv.includes('co'))mv[mv.length-1]='co';return `<tr><td>Day ${i+1}</td><td>${SN[u]}</td><td>${mv.map(m=>EQ[P.eq][m]).join('、')}</td></tr>`}).join('');
+const hab=pi===3?'維持前面建立的所有習慣，並重新做一次本自我檢視，比較分數。':(tips.slice(ti,ti+2).join('<br>• ')||'維持現有良好習慣。');
+if(pi!==3)ti+=2;
+const nut=pi===0?'只做三件事：每餐有蛋白質、每餐有蔬菜、每天喝足水；先不精算熱量。':pi===3?(P.goal==='fat'?'熱量回到維持量（飲食休息 1 週），測試期間不追求體重下降。':'維持目前飲食，確保測試前睡眠充足。'):'開始採用上方營養目標，用 App 或手掌法追蹤 80% 以上的天數。';
+const hi=pi===2&&P.exp!=='novice'&&!cons?'；加入 1 次間歇：6×（1 分鐘快＋2 分鐘慢）':'';
+const prog=pi===3?'測試：5RM/8RM 重量、伏地挺身或深蹲最大次數、腰圍、體重趨勢、日均步數與睡眠。訓練量約減 40%、重量維持，讓身體超補償。':`雙重漸進：所有組數都達到次數上限且 RPE ≤${rpe} 時，下次上肢加 2.5 kg、下肢加 5 kg（徒手動作則加次數或放慢節奏）。每週最多多加 1 組。${len>=4?`第 ${wk+len-1} 週為減量週：組數減半、重量不變。`:''}`;
+out+=`<div class="card ph"><h3 style="margin-top:0">${nm}（第 ${wk}–${wk+len-1} 週）</h3>
+<p><b>肌力：</b>每動作 ${sets} 組 × ${reps} 下，RPE ${rpe}（再做 ${10-rpe} 下就力竭）。動作間休息 ${pi===2&&P.goal==='strength'?'2–3':'1.5–2'} 分鐘。</p>
+<div class="sc"><table>${sess}</table></div><p class="m">每次先熱身 8–10 分鐘（動態伸展＋輕重量暖身組）。肌力日依序輪替${seq.join('→')}。</p>
+<p><b>有氧：</b>每週 ${cmin[pi]} 分鐘，低到中強度（可說話）${hi}。日均步數每 2 週 +1,000。</p>
+<p><b>營養：</b>${nut}</p><p><b>生活習慣（本階段只專注這些）：</b><br>• ${hab}</p>
+<p><b>進階規則：</b>${prog}</p>
+<p><b>過關標準：</b>訓練完成率 ≥80%、無持續疼痛、睡眠 ≥6.5 小時的天數 ≥5 天/週，才進入下一階段；否則重複本階段 1 週。</p></div>`;
+wk+=len});
+out+=`<h3>營養目標（第 2 階段起）</h3><div class="sc">${NU}</div>`;
+out+=`<h3>每 2 週檢核與調整規則</h3><ul>
+${P.goal==='fat'?'<li>體重下降 &gt;1%/週：增加 150 kcal；連 2 週 &lt;0.25%/週：減 100–150 kcal 或日均步數 +2,000。</li>':''}${P.goal==='muscle'?'<li>增重 &gt;0.5%/週：減 100–150 kcal；連 2 週不增且力量停滯：加 150–200 kcal。</li>':''}
+<li>睡眠連 3 天 &lt;6 小時，或晨間靜止心率比平時高 &gt;7 下：當週減 1 組、RPE −1。</li>
+<li>主要動作連 2 週無進步：先檢查睡眠、蛋白質、熱量，再安排減量週。</li>
+<li>任何疼痛 ≥4/10 或持續 &gt;2 週：停止該動作，換無痛替代動作並尋求專業評估。</li>
+<li>完成最終階段後，用新的自我檢視分數與數據，重新設定下一個 SMART 目標，進入新的週期。</li></ul></div>
+<button class="s" onclick="scrollTo(0,0)">回到頂端修改後重新產生</button>`;
+$('#out').innerHTML=out;$('#out').scrollIntoView();}
+</script></body></html>
